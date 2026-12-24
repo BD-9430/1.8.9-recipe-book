@@ -3,13 +3,7 @@ package io.github.recipebook.mc189;
 import io.github.recipebook.core.RecipeBookTab;
 import io.github.recipebook.core.RecipeBookType;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemArmor;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.ItemSword;
-import net.minecraft.item.ItemTool;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.item.crafting.IRecipe;
@@ -140,8 +134,11 @@ public final class RecipeCatalog189 {
             }
             List<RecipeGroup189> out = new ArrayList<RecipeGroup189>(grouped.size());
             for (Map.Entry<String, List<RecipeEntry189>> entry : grouped.entrySet()) {
-                out.add(new RecipeGroup189(entry.getKey(), entry.getValue()));
+                List<RecipeEntry189> groupRecipes = entry.getValue();
+                groupRecipes.sort(RecipeGrouping189::compareRecipes);
+                out.add(new RecipeGroup189(entry.getKey(), groupRecipes));
             }
+            out.sort((g1, g2) -> RecipeGrouping189.compareRecipes(g1.getAllRecipes().get(0), g2.getAllRecipes().get(0)));
             target.put(tab, out);
         }
     }
@@ -298,47 +295,15 @@ public final class RecipeCatalog189 {
     }
 
     private static RecipeBookTab classifyCraftingTab(ItemStack output) {
-        Item item = output.getItem();
-        if (item instanceof ItemTool || item instanceof ItemSword || item instanceof ItemArmor) {
-            return RecipeBookTab.CRAFTING_EQUIPMENT;
-        }
-        CreativeTabs creativeTab = item.getCreativeTab();
-        if (creativeTab == CreativeTabs.tabCombat || creativeTab == CreativeTabs.tabTools) {
-            return RecipeBookTab.CRAFTING_EQUIPMENT;
-        }
-        if (creativeTab == CreativeTabs.tabRedstone) {
-            return RecipeBookTab.CRAFTING_REDSTONE;
-        }
-        if (creativeTab == CreativeTabs.tabBlock || creativeTab == CreativeTabs.tabDecorations || item instanceof ItemBlock) {
-            return RecipeBookTab.CRAFTING_BUILDING_BLOCKS;
-        }
-        return RecipeBookTab.CRAFTING_MISC;
+        return RecipeGrouping189.classifyCraftingTab(output);
     }
 
     private static RecipeBookTab classifyFurnaceTab(ItemStack output) {
-        Item item = output.getItem();
-        if (item instanceof ItemFood || item.getCreativeTab() == CreativeTabs.tabFood) {
-            return RecipeBookTab.FURNACE_FOOD;
-        }
-        if (item instanceof ItemBlock || item.getCreativeTab() == CreativeTabs.tabBlock) {
-            return RecipeBookTab.FURNACE_BLOCKS;
-        }
-        return RecipeBookTab.FURNACE_MISC;
+        return RecipeGrouping189.classifyFurnaceTab(output);
     }
 
     private static String computeGroupKey(String prefix, ItemStack output) {
-        Item item = output.getItem();
-        // Group variants of the same item (e.g., wooden planks, stained glass, wool, carpets, slabs)
-        // when they share the exact same item instance.
-        int meta = output.getItemDamage();
-        if (item.getHasSubtypes()) {
-            // Keep tools/potions distinct; group blocks/dyes/planks/wool by item id for clean 1.13 grouping.
-            if (item instanceof ItemBlock) {
-                return prefix + ":" + Item.getIdFromItem(item);
-            }
-            return prefix + ":" + Item.getIdFromItem(item) + ":" + meta;
-        }
-        return prefix + ":" + Item.getIdFromItem(item);
+        return RecipeGrouping189.getGroupKey(prefix, output);
     }
 
     /**
