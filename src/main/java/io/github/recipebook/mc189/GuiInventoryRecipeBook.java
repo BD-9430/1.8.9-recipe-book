@@ -3,7 +3,6 @@ package io.github.recipebook.mc189;
 import io.github.recipebook.core.RecipeBookType;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.inventory.GuiInventory;
-import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
@@ -58,19 +57,6 @@ public class GuiInventoryRecipeBook extends GuiInventory {
             return;
         }
         super.actionPerformed(button);
-    }
-
-    @Override
-    protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
-        int dx = this.guiLeft - (this.width - this.xSize) / 2;
-        if (dx == 0) {
-            super.drawGuiContainerBackgroundLayer(partialTicks, mouseX, mouseY);
-            return;
-        }
-        GlStateManager.pushMatrix();
-        GlStateManager.translate(dx, 0.0F, 0.0F);
-        super.drawGuiContainerBackgroundLayer(partialTicks, mouseX - dx, mouseY);
-        GlStateManager.popMatrix();
     }
 
     @Override
