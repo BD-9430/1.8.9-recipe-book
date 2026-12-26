@@ -1,0 +1,6 @@
+gui.recipebook.search_hint=Rechercher...
+gui.recipebook.moreRecipes=Clic droit pour plus
+gui.recipebook.toggleRecipes.all=Tout afficher
+gui.recipebook.toggleRecipes.craftable=Recettes fabricables
+gui.recipebook.toggleRecipes.smeltable=Recettes à cuire
+gui.recipebook.toggleRecipes.brewable=Potions préparables

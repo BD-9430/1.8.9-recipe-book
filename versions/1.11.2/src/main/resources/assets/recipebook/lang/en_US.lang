@@ -1,0 +1,6 @@
+gui.recipebook.search_hint=Search...
+gui.recipebook.moreRecipes=Right Click for more
+gui.recipebook.toggleRecipes.all=Showing all
+gui.recipebook.toggleRecipes.craftable=Showing craftable
+gui.recipebook.toggleRecipes.smeltable=Showing smeltable
+gui.recipebook.toggleRecipes.brewable=Showing brewable

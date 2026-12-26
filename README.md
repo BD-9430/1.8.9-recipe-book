@@ -4,7 +4,7 @@
 
 # Recipe Book 1.8.9
 
-**The green Recipe Book from Minecraft 1.13+, recreated 1:1 for Minecraft Forge 1.8.9**
+**The green Recipe Book from Minecraft 1.12+, recreated 1:1 for Minecraft Forge 1.8.9**
 
 ![Minecraft 1.8.9](https://img.shields.io/badge/Minecraft-1.8.9-62B47A?style=flat-square&logo=minecraft&logoColor=white)
 ![Forge](https://img.shields.io/badge/Forge-11.15.1.2318-E07A38?style=flat-square)
@@ -49,12 +49,24 @@ Works in **singleplayer and on vanilla multiplayer servers**: nothing to install
 | **Filter button** | Show everything or only what you can make |
 | **`<` `>`** arrows | Change page |
 
+## Supported versions
+
+One JAR per compatible Forge branch (all included in `dist/recipebook-1.7.10-to-1.11.2-v1.0.0.zip`):
+
+| JAR | Minecraft Versions | Forge Tested |
+| --- | --- | --- |
+| `recipebook-1.7.10-1.0.0.jar` | `1.7.10` | `10.13.4.1614` |
+| `recipebook-1.8.9-1.0.0.jar` | `1.8 – 1.8.9` | `11.15.1.2318` |
+| `recipebook-1.9.4-1.0.0.jar` | `1.9 – 1.9.4` | `12.17.0.2317` |
+| `recipebook-1.10.2-1.0.0.jar` | `1.10 – 1.10.2` | `12.18.3.2511` |
+| `recipebook-1.11.2-1.0.0.jar` | `1.11 – 1.11.2` | `13.20.1.2588` |
+
 ## Installation
 
-1. Install **Minecraft Forge 1.8.9** (tested with `1.8.9-11.15.1.2318`).
-2. Download `recipebook-1.8.9-1.0.0.jar`.
+1. Install **Minecraft Forge** for your Minecraft version (see table above).
+2. Download the matching `.jar` (or extract it from `recipebook-1.7.10-to-1.11.2-v1.0.0.zip`).
 3. Put it in your `.minecraft/mods/` folder.
-4. Launch the game with the Forge 1.8.9 profile.
+4. Launch the game with your Forge profile.
 
 No other dependencies are required.
 
@@ -64,4 +76,4 @@ No other dependencies are required.
 
 ## Credits
 
-Inspired by the official Recipe Book from Minecraft 1.13+, whose textures it uses.
+Inspired by the official Recipe Book from Minecraft 1.13+, whose textures it uses. Antigravity and Claude AI agents, no mod would be there without them since I may not have brain gentlemens, but I have ideas.
