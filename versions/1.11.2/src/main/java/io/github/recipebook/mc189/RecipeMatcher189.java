@@ -10,13 +10,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Matches recipes against available player/container item stacks.
- * Enforces the strict visibility rule:
- * - All required ingredients present -> CRAFTABLE
- * - At least one required ingredient present -> PARTIAL (displayed, non-craftable)
- * - Zero required ingredients present -> HIDDEN (not displayed)
- */
 public final class RecipeMatcher189 {
     private RecipeMatcher189() {
     }
@@ -85,7 +78,6 @@ public final class RecipeMatcher189 {
             return RecipeVisibility.HIDDEN;
         }
 
-        // Group available stacks into (item, meta) buckets for fast exact matching.
         Map<ItemKey, Bucket> map = new HashMap<ItemKey, Bucket>();
         for (ItemStack stack : available) {
             if (stack == null || stack.isEmpty() || stack.getItem() == null) {
@@ -127,7 +119,6 @@ public final class RecipeMatcher189 {
             return RecipeVisibility.HIDDEN;
         }
 
-        // Pre-compute matching buckets for each required slot.
         List<List<Bucket>> slotOptions = new ArrayList<List<Bucket>>(required.size());
         for (List<ItemStack> alts : required) {
             List<Bucket> matching = new ArrayList<Bucket>();
@@ -142,7 +133,6 @@ public final class RecipeMatcher189 {
             slotOptions.add(matching);
         }
 
-        // Simple MRV sort: most constrained ingredient slots first.
         slotOptions.sort((a, b) -> Integer.compare(a.size(), b.size()));
 
         boolean allMatched = tryAssign(slotOptions, 0);

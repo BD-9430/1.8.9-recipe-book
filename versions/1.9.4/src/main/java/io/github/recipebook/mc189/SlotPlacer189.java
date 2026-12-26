@@ -10,10 +10,6 @@ import net.minecraft.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Places recipe ingredients into the container using vanilla windowClick packets.
- * Works identically in Singleplayer and on vanilla 1.8.9 Multiplayer servers with no server-side mod.
- */
 public final class SlotPlacer189 {
     private SlotPlacer189() {
     }
@@ -23,7 +19,6 @@ public final class SlotPlacer189 {
         if (player == null || container == null || recipe == null) {
             return;
         }
-        // Cannot automate cleanly while holding an item on cursor; try to put it back first.
         if (player.inventory.getItemStack() != null) {
             if (!returnCursorToInventory(mc, container, getPlayerInvStart(type))) {
                 return;
@@ -31,7 +26,7 @@ public final class SlotPlacer189 {
         }
 
         int invStart = getPlayerInvStart(type);
-        int invEnd = container.inventorySlots.size();
+        int invEnd = (type == RecipeBookType.INVENTORY) ? Math.min(45, container.inventorySlots.size()) : container.inventorySlots.size();
 
         if (type == RecipeBookType.INVENTORY || type == RecipeBookType.CRAFTING) {
             placeCraftingRecipe(mc, container, type, recipe, placeAll, invStart, invEnd);
@@ -60,9 +55,8 @@ public final class SlotPlacer189 {
     public static List<ItemStack> collectAvailableStacks(Container container, RecipeBookType type) {
         List<ItemStack> stacks = new ArrayList<ItemStack>();
         int invStart = getPlayerInvStart(type);
-        int invEnd = container.inventorySlots.size();
+        int invEnd = (type == RecipeBookType.INVENTORY) ? Math.min(45, container.inventorySlots.size()) : container.inventorySlots.size();
 
-        // Include items currently in the input grid / slots
         if (type == RecipeBookType.INVENTORY) {
             addSlotStack(stacks, container, 1, 5);
         } else if (type == RecipeBookType.CRAFTING) {
@@ -73,7 +67,6 @@ public final class SlotPlacer189 {
             addSlotStack(stacks, container, 0, 4);
         }
 
-        // Include player inventory + hotbar
         addSlotStack(stacks, container, invStart, invEnd);
         return stacks;
     }
@@ -102,7 +95,6 @@ public final class SlotPlacer189 {
         int gridH = (type == RecipeBookType.INVENTORY) ? 2 : 3;
         int gridEnd = 1 + gridW * gridH;
 
-        // Build target ingredient list for each grid slot index (1..gridW*gridH)
         int gridSize = gridW * gridH;
         @SuppressWarnings("unchecked")
         List<ItemStack>[] targets = new List[gridSize];
@@ -128,7 +120,6 @@ public final class SlotPlacer189 {
             }
         }
 
-        // Check if current grid already matches this recipe (for additive clicking like 1.13!)
         boolean gridMatches = true;
         boolean gridEmpty = true;
         for (int i = 0; i < gridSize; i++) {
@@ -144,14 +135,12 @@ public final class SlotPlacer189 {
             }
         }
 
-        // Clear incompatible grid items first
         if (!gridEmpty && !gridMatches) {
             for (int i = 1; i < gridEnd; i++) {
                 if (container.getSlot(i).getHasStack()) {
                     shiftClick(mc, container, i);
                 }
             }
-            // If grid still has items (inventory full), stop cleanly
             for (int i = 1; i < gridEnd; i++) {
                 if (container.getSlot(i).getHasStack()) {
                     return;
@@ -161,7 +150,6 @@ public final class SlotPlacer189 {
 
         int iterations = placeAll ? 64 : 1;
         for (int iter = 0; iter < iterations; iter++) {
-            // Verify we can place at least one more item into every target slot
             boolean canPlaceMore = true;
             for (int i = 0; i < gridSize; i++) {
                 if (targets[i] == null) {
@@ -253,7 +241,6 @@ public final class SlotPlacer189 {
         List<ItemStack> reagentAlts = list.get(0);
         List<ItemStack> bottleAlts = list.get(1);
 
-        // Place reagent into slot 3
         int reagentSlot = 3;
         ItemStack curReagent = container.getSlot(reagentSlot).getStack();
         if (curReagent != null && !RecipeMatcher189.stackMatchesIngredient(curReagent, reagentAlts)) {
@@ -282,7 +269,6 @@ public final class SlotPlacer189 {
             }
         }
 
-        // Place matching potion bottles into slots 0..2 (up to 3 if Shift+click, or 1 if normal click)
         int maxBottles = placeAll ? 3 : 1;
         int placed = 0;
         for (int bSlot = 0; bSlot < 3 && placed < maxBottles; bSlot++) {
@@ -329,7 +315,6 @@ public final class SlotPlacer189 {
 
     private static void placeOneFromSlot(Minecraft mc, Container container, int srcSlot, int destSlot) {
         int winId = container.windowId;
-        // Left click src (pick up stack), right click dest (place 1), left click src (put remainder back)
         mc.playerController.windowClick(winId, srcSlot, 0, net.minecraft.inventory.ClickType.PICKUP, mc.thePlayer);
         mc.playerController.windowClick(winId, destSlot, 1, net.minecraft.inventory.ClickType.PICKUP, mc.thePlayer);
         if (mc.thePlayer.inventory.getItemStack() != null) {

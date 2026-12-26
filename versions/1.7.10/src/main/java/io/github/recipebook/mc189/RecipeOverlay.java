@@ -10,9 +10,6 @@ import net.minecraft.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 1:1 reproduction of vanilla 1.13's GuiRecipeOverlay (right-click multi-recipe popup).
- */
 public class RecipeOverlay extends Gui {
     public static final class OverlayButton {
         public final RecipeEntry189 recipe;
@@ -38,7 +35,6 @@ public class RecipeOverlay extends Gui {
     private int y;
     private int width;
     private int height;
-    private RecipeGroup189 group;
     private RecipeBookType type = RecipeBookType.CRAFTING;
     private RecipeEntry189 lastClicked;
     private final List<OverlayButton> buttons = new ArrayList<OverlayButton>();
@@ -51,12 +47,7 @@ public class RecipeOverlay extends Gui {
         this.visible = visible;
         if (!visible) {
             this.buttons.clear();
-            this.group = null;
         }
-    }
-
-    public RecipeGroup189 getGroup() {
-        return group;
     }
 
     public RecipeEntry189 getLastClicked() {
@@ -65,7 +56,6 @@ public class RecipeOverlay extends Gui {
 
     public void init(RecipeGroup189 group, RecipeBookType type, boolean filterActive, int anchorX, int anchorY, int guiLeft, int guiTop, List<ItemStack> available) {
         this.buttons.clear();
-        this.group = group;
         this.type = type;
         this.lastClicked = null;
 
@@ -83,7 +73,6 @@ public class RecipeOverlay extends Gui {
         this.width = cols * 25 + 6;
         this.height = rows * 25 + 6;
 
-        // Position centered over the clicked button, clamped near the panel
         this.x = anchorX - 3;
         this.y = anchorY - 3;
         if (this.x + this.width > guiLeft + 147) {
@@ -144,7 +133,6 @@ public class RecipeOverlay extends Gui {
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.disableLighting();
 
-        // 9-slice dark border from recipe_book.png (u=82, v=208, 32x32)
         mc.getTextureManager().bindTexture(RecipeBookTextures.RECIPE_BOOK);
         drawNineSlice(this.x, this.y, this.width, this.height, 82, 208, 32, 32, 4);
 
@@ -179,13 +167,11 @@ public class RecipeOverlay extends Gui {
         int innerTexW = texW - border * 2;
         int innerTexH = texH - border * 2;
 
-        // Corners
         this.drawTexturedModalRect(x, y, u, v, border, border);
         this.drawTexturedModalRect(x + w - border, y, u + texW - border, v, border, border);
         this.drawTexturedModalRect(x, y + h - border, u, v + texH - border, border, border);
         this.drawTexturedModalRect(x + w - border, y + h - border, u + texW - border, v + texH - border, border, border);
 
-        // Edges
         for (int dx = 0; dx < midW; dx += innerTexW) {
             int cw = Math.min(innerTexW, midW - dx);
             this.drawTexturedModalRect(x + border + dx, y, u + border, v, cw, border);
@@ -196,7 +182,6 @@ public class RecipeOverlay extends Gui {
             this.drawTexturedModalRect(x, y + border + dy, u, v + border, border, ch);
             this.drawTexturedModalRect(x + w - border, y + border + dy, u + texW - border, v + border, border, ch);
         }
-        // Center
         for (int dy = 0; dy < midH; dy += innerTexH) {
             int ch = Math.min(innerTexH, midH - dy);
             for (int dx = 0; dx < midW; dx += innerTexW) {

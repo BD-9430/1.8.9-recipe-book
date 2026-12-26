@@ -20,11 +20,6 @@ import net.minecraft.item.ItemTool;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Exact Minecraft 1.13 recipe book grouping and tab classification mapped onto 1.8.9 items/blocks.
- * Ensures variants (wood stairs, doors, fences, fence gates, planks, slabs, wool, stained glass,
- * banners, terracotta, etc.) group and sort the exact same way as vanilla 1.13+.
- */
 public final class RecipeGrouping189 {
     private static final Map<Item, String> ITEM_GROUPS = new HashMap<Item, String>();
     private static boolean initialized = false;
@@ -38,7 +33,6 @@ public final class RecipeGrouping189 {
         }
         initialized = true;
 
-        // Vanilla 1.13 wood groups (separate block/item IDs in 1.8.9!)
         register(Item.getItemFromBlock(Blocks.planks), "planks");
         register(Item.getItemFromBlock(Blocks.fence), "wooden_fence");
         register(Item.getItemFromBlock(Blocks.fence_gate), "wooden_fence_gate");
@@ -51,37 +45,13 @@ public final class RecipeGrouping189 {
         register(Item.getItemFromBlock(Blocks.acacia_stairs), "wooden_stairs");
         register(Item.getItemFromBlock(Blocks.dark_oak_stairs), "wooden_stairs");
 
-        
-        
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-
-        // Vanilla 1.13 dyed block groups (shared IDs in 1.8.9, grouped explicitly to match 1.13)
-        register(Item.getItemFromBlock(Blocks.wool), "wool");
+register(Item.getItemFromBlock(Blocks.wool), "wool");
         register(Item.getItemFromBlock(Blocks.carpet), "carpet");
         register(Item.getItemFromBlock(Blocks.stained_glass), "stained_glass");
         register(Item.getItemFromBlock(Blocks.stained_glass_pane), "stained_glass_pane");
         register(Item.getItemFromBlock(Blocks.stained_hardened_clay), "stained_terracotta");
-        
 
-        // Vanilla 1.13 misc item groups
-        register(Items.coal, "coal");
+register(Items.coal, "coal");
         register(Items.iron_ingot, "iron_ingot");
         register(Items.gold_ingot, "gold_ingot");
         register(Items.redstone, "redstone");
@@ -100,20 +70,14 @@ public final class RecipeGrouping189 {
         }
     }
 
-    /**
-     * Computes the exact 1.13-compatible group key for a recipe output.
-     */
     public static String getGroupKey(String prefix, ItemStack output) {
         ensureInit();
         Item item = output.getItem();
 
-        // Keep dye colors in separate groups (1.13 groups recipes that craft the same dye color,
-        // NOT all 16 dyes together).
         if (item == Items.dye) {
             return prefix + ":dye:" + output.getMetadata();
         }
 
-        // Keep regular Golden Apple (0) and Enchanted Golden Apple (1) distinct.
         if (item == Items.golden_apple) {
             return prefix + ":golden_apple:" + output.getMetadata();
         }
@@ -133,14 +97,6 @@ public final class RecipeGrouping189 {
         return prefix + ":" + Item.getIdFromItem(item);
     }
 
-    /**
-     * Exact vanilla Minecraft 1.13 Crafting Table / Inventory tab classification.
-     * In 1.13:
-     * - BUILDING_BLOCKS = CreativeTabs.BUILDING_BLOCKS only (NOT decorations!)
-     * - EQUIPMENT = Tools / Combat / Armor / Bow / FishingRod / Shears / Flint&Steel / CarrotOnAStick
-     * - REDSTONE = CreativeTabs.REDSTONE
-     * - MISC = Everything else (including decorations, food, transportation, brewing, materials)
-     */
     public static RecipeBookTab classifyCraftingTab(ItemStack output) {
         Item item = output.getItem();
         if (item instanceof ItemTool
@@ -167,9 +123,6 @@ public final class RecipeGrouping189 {
         return RecipeBookTab.CRAFTING_MISC;
     }
 
-    /**
-     * Exact vanilla Minecraft 1.13 Furnace tab classification.
-     */
     public static RecipeBookTab classifyFurnaceTab(ItemStack output) {
         Item item = output.getItem();
         if (item instanceof ItemFood || item.getCreativeTab() == CreativeTabs.tabFood) {
@@ -181,10 +134,6 @@ public final class RecipeGrouping189 {
         return RecipeBookTab.FURNACE_MISC;
     }
 
-    /**
-     * Stable sort key matching vanilla 1.13 ordering inside each tab:
-     * by primary output Item ID, then metadata, then group key.
-     */
     public static int compareRecipes(RecipeEntry189 a, RecipeEntry189 b) {
         ItemStack outA = a.getOutput();
         ItemStack outB = b.getOutput();

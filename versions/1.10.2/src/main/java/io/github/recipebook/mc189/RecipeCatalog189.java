@@ -20,10 +20,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Loads and indexes all 1.8.9 recipes (Crafting, Furnace, Brewing) from Minecraft's registries.
- * All recipes are known from the start with no unlocking system.
- */
 public final class RecipeCatalog189 {
     private static boolean initialized = false;
     private static final List<RecipeEntry189> ALL_CRAFTING = new ArrayList<RecipeEntry189>();
@@ -136,7 +132,7 @@ public final class RecipeCatalog189 {
             for (Map.Entry<String, List<RecipeEntry189>> entry : grouped.entrySet()) {
                 List<RecipeEntry189> groupRecipes = entry.getValue();
                 groupRecipes.sort(RecipeGrouping189::compareRecipes);
-                out.add(new RecipeGroup189(entry.getKey(), groupRecipes));
+                out.add(new RecipeGroup189(groupRecipes));
             }
             out.sort((g1, g2) -> RecipeGrouping189.compareRecipes(g1.getAllRecipes().get(0), g2.getAllRecipes().get(0)));
             target.put(tab, out);
@@ -161,8 +157,8 @@ public final class RecipeCatalog189 {
     }
 
     private static RecipeEntry189 convertCraftingRecipe(IRecipe recipe, ItemStack output) {
-        RecipeBookTab tab = classifyCraftingTab(output);
-        String groupKey = computeGroupKey("craft", output);
+        RecipeBookTab tab = RecipeGrouping189.classifyCraftingTab(output);
+        String groupKey = RecipeGrouping189.getGroupKey("craft", output);
 
         if (recipe instanceof ShapedRecipes) {
             ShapedRecipes shaped = (ShapedRecipes) recipe;
@@ -239,13 +235,13 @@ public final class RecipeCatalog189 {
             if (input == null || input.getItem() == null || output == null || output.getItem() == null) {
                 continue;
             }
-            RecipeBookTab tab = classifyFurnaceTab(output);
+            RecipeBookTab tab = RecipeGrouping189.classifyFurnaceTab(output);
             List<List<ItemStack>> ingredients = new ArrayList<List<ItemStack>>(1);
             ingredients.add(toAlternatives(input));
             if (ingredients.get(0).isEmpty()) {
                 continue;
             }
-            String groupKey = computeGroupKey("smelt", output);
+            String groupKey = RecipeGrouping189.getGroupKey("smelt", output);
             ALL_FURNACE.add(new RecipeEntry189(
                     RecipeBookType.FURNACE,
                     tab,
@@ -294,21 +290,6 @@ public final class RecipeCatalog189 {
         return Collections.emptyList();
     }
 
-    private static RecipeBookTab classifyCraftingTab(ItemStack output) {
-        return RecipeGrouping189.classifyCraftingTab(output);
-    }
-
-    private static RecipeBookTab classifyFurnaceTab(ItemStack output) {
-        return RecipeGrouping189.classifyFurnaceTab(output);
-    }
-
-    private static String computeGroupKey(String prefix, ItemStack output) {
-        return RecipeGrouping189.getGroupKey(prefix, output);
-    }
-
-    /**
-     * Expands a wildcard stack into concrete sub-stacks for ghost/tooltip display cycling.
-     */
     public static List<ItemStack> expandForDisplay(List<ItemStack> alternatives) {
         List<ItemStack> result = new ArrayList<ItemStack>();
         for (ItemStack alt : alternatives) {

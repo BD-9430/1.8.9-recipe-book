@@ -13,13 +13,6 @@ import org.lwjgl.opengl.GL11;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 1:1 reproduction of vanilla 1.13's GhostRecipe overlay:
- * - Translucent red background (0x30FF0000) on ghosted ingredient slots and the output slot
- * - Item stack rendered cycling through alternatives (~1s interval)
- * - Subtle translucent white wash (0x80FFFFFF, GL_GREATER depth func) over ghosted items
- * - Full item tooltip when hovering a ghosted empty slot
- */
 public class GhostRecipeRenderer {
     public static final class GhostIngredient {
         public final int slotIndex;
@@ -44,22 +37,15 @@ public class GhostRecipeRenderer {
             return alternatives.get(Math.abs(idx));
         }
     }
-
-    private RecipeEntry189 recipe;
     private final List<GhostIngredient> ingredients = new ArrayList<GhostIngredient>();
     private float time = 0.0F;
 
     public void clear() {
-        this.recipe = null;
         this.ingredients.clear();
     }
 
-    public RecipeEntry189 getRecipe() {
-        return recipe;
-    }
-
     public boolean isVisible() {
-        return recipe != null && !ingredients.isEmpty();
+        return !ingredients.isEmpty();
     }
 
     public void setRecipe(RecipeEntry189 recipe, Container container, RecipeBookType type) {
@@ -67,13 +53,11 @@ public class GhostRecipeRenderer {
         if (recipe == null || container == null) {
             return;
         }
-        this.recipe = recipe;
 
         if (type == RecipeBookType.INVENTORY || type == RecipeBookType.CRAFTING) {
             int gridW = (type == RecipeBookType.INVENTORY) ? 2 : 3;
             int gridH = (type == RecipeBookType.INVENTORY) ? 2 : 3;
 
-            // Output slot is index 0
             addSlot(container, 0, true, java.util.Collections.singletonList(recipe.getOutput()));
 
             List<List<ItemStack>> list = recipe.getIngredients();
@@ -102,13 +86,11 @@ public class GhostRecipeRenderer {
                 }
             }
         } else if (type == RecipeBookType.FURNACE) {
-            // Slot 0 = input, Slot 2 = output
             if (!recipe.getIngredients().isEmpty() && !recipe.getIngredients().get(0).isEmpty()) {
                 addSlot(container, 0, false, RecipeCatalog189.expandForDisplay(recipe.getIngredients().get(0)));
             }
             addSlot(container, 2, true, java.util.Collections.singletonList(recipe.getOutput()));
         } else if (type == RecipeBookType.BREWING) {
-            // Slot 3 = reagent, Slot 1 = center bottle (shows output preview when complete? Better: input on 0,1,2)
             List<List<ItemStack>> list = recipe.getIngredients();
             if (list.size() >= 1 && !list.get(0).isEmpty()) {
                 addSlot(container, 3, false, RecipeCatalog189.expandForDisplay(list.get(0)));

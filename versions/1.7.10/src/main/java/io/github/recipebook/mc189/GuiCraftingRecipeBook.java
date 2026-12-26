@@ -11,9 +11,6 @@ import net.minecraft.world.World;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Vanilla GuiCrafting (Crafting Table) with the 1:1 green Recipe Book (3x3 crafting grid).
- */
 public class GuiCraftingRecipeBook extends GuiCrafting {
     private static final int RECIPE_BUTTON_ID = 10;
 

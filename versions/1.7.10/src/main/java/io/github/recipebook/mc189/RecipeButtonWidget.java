@@ -7,9 +7,6 @@ import net.minecraft.item.ItemStack;
 
 import java.util.List;
 
-/**
- * 1:1 reproduction of vanilla 1.13's GuiButtonRecipe (25x25 slot inside the 5x4 page grid).
- */
 public class RecipeButtonWidget extends Gui {
     public static final int SIZE = 25;
 

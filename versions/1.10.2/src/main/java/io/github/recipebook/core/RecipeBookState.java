@@ -3,10 +3,6 @@ package io.github.recipebook.core;
 import java.util.EnumMap;
 import java.util.Map;
 
-/**
- * Persistent UI state for each recipe book type (open/closed, filter active, active tab).
- * No recipe unlocking state exists because all recipes are always known from the start.
- */
 public class RecipeBookState {
     private final Map<RecipeBookType, Boolean> open = new EnumMap<RecipeBookType, Boolean>(RecipeBookType.class);
     private final Map<RecipeBookType, Boolean> filterActive = new EnumMap<RecipeBookType, Boolean>(RecipeBookType.class);

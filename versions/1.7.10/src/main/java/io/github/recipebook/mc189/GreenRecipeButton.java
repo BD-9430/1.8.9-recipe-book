@@ -3,9 +3,6 @@ package io.github.recipebook.mc189;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 
-/**
- * 1:1 reproduction of the green Recipe Book toggle button (20x18) from recipe_button.png.
- */
 public class GreenRecipeButton extends GuiButton {
     public GreenRecipeButton(int buttonId, int x, int y) {
         super(buttonId, x, y, 20, 18, "");

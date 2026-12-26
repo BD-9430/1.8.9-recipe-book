@@ -9,9 +9,6 @@ import net.minecraft.item.ItemStack;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Vanilla GuiInventory with the 1:1 green Recipe Book (2x2 crafting grid).
- */
 public class GuiInventoryRecipeBook extends GuiInventory {
     private static final int RECIPE_BUTTON_ID = 10;
 
@@ -34,8 +31,7 @@ public class GuiInventoryRecipeBook extends GuiInventory {
         this.buttonList.add(this.recipeButton);
     }
 
-    
-    @Override
+@Override
     public void updateScreen() {
         super.updateScreen();
         this.recipeBook.update();

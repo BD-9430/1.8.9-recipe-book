@@ -2,9 +2,6 @@ package io.github.recipebook.mc189;
 
 import org.lwjgl.opengl.GL11;
 
-/**
- * Lightweight GlStateManager shim for Minecraft 1.7.10 (GL11).
- */
 public final class GlStateManager {
     private GlStateManager() {
     }

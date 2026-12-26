@@ -10,10 +10,6 @@ import net.minecraft.item.ItemStack;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Vanilla GuiBrewingStand with the green Recipe Book.
- * Note: vanilla Minecraft 1.13+ does not include a recipe book in the Brewing Stand GUI.
- */
 public class GuiBrewingStandRecipeBook extends GuiBrewingStand {
     private static final int RECIPE_BUTTON_ID = 10;
 

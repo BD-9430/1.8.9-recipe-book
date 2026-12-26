@@ -16,10 +16,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Generates all valid vanilla 1.8.9 brewing recipes using {@link PotionHelper#applyIngredient(int, String)}.
- * Note: vanilla Minecraft 1.13+ does not have a recipe book inside the Brewing Stand GUI.
- */
 public final class BrewingRecipes189 {
     private BrewingRecipes189() {
     }
@@ -40,7 +36,6 @@ public final class BrewingRecipes189 {
         List<RecipeEntry189> out = new ArrayList<RecipeEntry189>();
         List<Reagent> reagents = new ArrayList<Reagent>();
 
-        // All vanilla 1.8.9 brewing reagents
         reagents.add(new Reagent(Items.nether_wart, 0, false));
         reagents.add(new Reagent(Items.sugar, 0, false));
         reagents.add(new Reagent(Items.rabbit_foot, 0, false));
@@ -56,7 +51,6 @@ public final class BrewingRecipes189 {
         reagents.add(new Reagent(Items.glowstone_dust, 0, true));
         reagents.add(new Reagent(Items.gunpowder, 0, true));
 
-        // BFS from Water Bottle (meta 0) to discover all reachable valid 1.8.9 potions
         Set<Integer> visited = new HashSet<Integer>();
         Deque<Integer> queue = new ArrayDeque<Integer>();
         Set<String> seenEdges = new HashSet<String>();
@@ -64,7 +58,6 @@ public final class BrewingRecipes189 {
         visited.add(Integer.valueOf(0));
         queue.add(Integer.valueOf(0));
 
-        // Cap BFS safely to prevent any unexpected explosion
         while (!queue.isEmpty() && visited.size() < 256) {
             int inputMeta = queue.poll().intValue();
             ItemStack inputPotion = new ItemStack(Items.potionitem, 1, inputMeta);
@@ -83,14 +76,11 @@ public final class BrewingRecipes189 {
                     continue;
                 }
 
-                // Skip degenerate transitions that don't actually produce a different effect or splash state
-                // unless it's the standard Awkward/Thick/Mundane base step from water bottle.
                 boolean resultIsSplash = ItemPotion.isSplash(resultMeta);
                 if (inputMeta != 0 && !ItemPotion.isSplash(resultMeta) && inputIsSplash) {
                     continue;
                 }
 
-                // Filter out unreachable/nonsense meta values that only differ by unused bits
                 int prefixIn = PotionHelper.getPotionPrefixIndex(inputMeta);
                 int prefixOut = PotionHelper.getPotionPrefixIndex(resultMeta);
                 List<?> effIn = PotionHelper.getPotionEffects(inputMeta, false);
@@ -99,18 +89,15 @@ public final class BrewingRecipes189 {
                     continue;
                 }
 
-                // Skip uninteresting base-to-base loops (only allow 0 -> awkward/thick/mundane, or any real potion effect)
                 if (effOut == null || effOut.isEmpty()) {
                     if (inputMeta != 0) {
                         continue;
                     }
-                    // Allow water bottle -> awkward (16), mundane (64/8192), thick (32)
                     if (resultMeta != 16 && resultMeta != 32 && resultMeta != 64 && resultMeta != 8192) {
                         continue;
                     }
                 }
 
-                // Keep only useful intermediate/final potions for BFS expansion
                 String edgeKey = inputMeta + ":" + Item.getIdFromItem(reagent.stack.getItem()) + ":" + reagent.stack.getItemDamage() + "->" + resultMeta;
                 if (!seenEdges.add(edgeKey)) {
                     continue;
@@ -127,7 +114,6 @@ public final class BrewingRecipes189 {
                 }
 
                 List<List<ItemStack>> ingredients = new ArrayList<List<ItemStack>>(2);
-                // [0] = reagent (top slot), [1] = input bottle/potion (bottom slots)
                 ingredients.add(Collections.singletonList(reagent.stack.copy()));
                 ingredients.add(Collections.singletonList(inputPotion.copy()));
 

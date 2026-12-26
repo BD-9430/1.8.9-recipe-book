@@ -16,9 +16,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Generates all valid vanilla 1.7.10 brewing recipes using {@link PotionHelper#applyIngredient(int, String)}.
- */
 public final class BrewingRecipes189 {
     private BrewingRecipes189() {
     }

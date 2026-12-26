@@ -18,9 +18,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Generates all valid vanilla 1.9+/1.10.x brewing recipes using {@link PotionHelper#doReaction}.
- */
 public final class BrewingRecipes189 {
     private BrewingRecipes189() {
     }

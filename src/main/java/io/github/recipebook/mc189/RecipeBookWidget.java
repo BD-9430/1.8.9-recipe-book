@@ -22,13 +22,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * 1:1 reproduction of vanilla 1.13's green Recipe Book panel (147x166):
- * - No recipe unlocking / no unlock notifications (all recipes known from start)
- * - Strict visibility: shows only CRAFTABLE or PARTIAL recipes; hides recipes with 0 matching items
- * - Tabs, search bar with hint, filter toggle, 5x4 grid, pagination, right-click overlay,
- *   click/Shift+click placement, and ghost recipe preview
- */
 public class RecipeBookWidget extends Gui {
     public static final int PANEL_WIDTH = 147;
     public static final int PANEL_HEIGHT = 166;
@@ -49,7 +42,6 @@ public class RecipeBookWidget extends Gui {
     private Minecraft mc;
     private GuiTextField searchField;
     private int screenWidth;
-    private int screenHeight;
     private int guiLeft;
     private int guiTop;
     private int currentPage = 0;
@@ -102,7 +94,6 @@ public class RecipeBookWidget extends Gui {
     public void init(Minecraft mc, int screenWidth, int screenHeight, int xSize) {
         this.mc = mc;
         this.screenWidth = screenWidth;
-        this.screenHeight = screenHeight;
         this.guiLeft = updateGuiLeft(xSize);
         this.guiTop = (screenHeight - PANEL_HEIGHT) / 2;
 
@@ -134,7 +125,6 @@ public class RecipeBookWidget extends Gui {
 
     public int updateGuiLeft(int xSize) {
         if (isVisible()) {
-            // Exact vanilla 1.13 centering: 177 + (width - xSize - 200) / 2 = (width - xSize) / 2 + 77
             return Math.max(0, Math.min(screenWidth - xSize, (screenWidth - xSize) / 2 + 77));
         }
         return (screenWidth - xSize) / 2;
@@ -182,10 +172,6 @@ public class RecipeBookWidget extends Gui {
 
     public GhostRecipeRenderer getGhostRecipe() {
         return ghostRecipe;
-    }
-
-    public boolean isSearchFocused() {
-        return isVisible() && searchField != null && searchField.isFocused();
     }
 
     public boolean isPointInside(int mouseX, int mouseY) {
@@ -289,7 +275,6 @@ public class RecipeBookWidget extends Gui {
             }
         }
 
-        // Exact vanilla 1.13 order: craftable recipes first, then partial/non-craftable
         filteredGroups.addAll(craftableFirst);
         filteredGroups.addAll(partialSecond);
 
@@ -349,11 +334,9 @@ public class RecipeBookWidget extends Gui {
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.disableLighting();
 
-        // Main panel background
         mc.getTextureManager().bindTexture(RecipeBookTextures.RECIPE_BOOK);
         this.drawTexturedModalRect(bx, by, 1, 1, PANEL_WIDTH, PANEL_HEIGHT);
 
-        // Search box & hint
         if (searchField != null) {
             if (!searchField.isFocused() && searchField.getText().isEmpty()) {
                 String hint = I18n.format("gui.recipebook.search_hint");
@@ -362,7 +345,6 @@ public class RecipeBookWidget extends Gui {
             searchField.drawTextBox();
         }
 
-        // Filter toggle button (26x16)
         mc.getTextureManager().bindTexture(RecipeBookTextures.RECIPE_BOOK);
         boolean filterActive = state.isFilterActive(bookType);
         boolean filterHovered = isMouseInRect(mouseX, mouseY, filterX, filterY, 26, 16);
@@ -370,17 +352,14 @@ public class RecipeBookWidget extends Gui {
         int fv = (bookType == RecipeBookType.FURNACE ? 182 : 41) + (filterHovered ? 18 : 0);
         this.drawTexturedModalRect(filterX, filterY, fu, fv, 26, 16);
 
-        // Tabs
         for (RecipeTabWidget tab : tabs) {
             tab.draw(mc, mouseX, mouseY);
         }
 
-        // 5x4 recipe buttons
         for (RecipeButtonWidget btn : recipeButtons) {
             btn.draw(mc, mouseX, mouseY, time);
         }
 
-        // Pagination
         if (totalPages > 1) {
             String pageStr = (currentPage + 1) + "/" + totalPages;
             int sw = mc.fontRendererObj.getStringWidth(pageStr);
@@ -397,7 +376,6 @@ public class RecipeBookWidget extends Gui {
             }
         }
 
-        // Overlay popup
         overlay.draw(mc, mouseX, mouseY);
 
         GlStateManager.popMatrix();
@@ -451,7 +429,6 @@ public class RecipeBookWidget extends Gui {
             return false;
         }
 
-        // Overlay takes priority when visible
         if (overlay.isVisible()) {
             if (overlay.mouseClicked(mouseX, mouseY, mouseButton)) {
                 RecipeEntry189 chosen = overlay.getLastClicked();
@@ -466,12 +443,10 @@ public class RecipeBookWidget extends Gui {
             return true;
         }
 
-        // Search box focus
         if (searchField != null) {
             searchField.mouseClicked(mouseX, mouseY, mouseButton);
         }
 
-        // Filter toggle
         if (mouseButton == 0 && isMouseInRect(mouseX, mouseY, filterX, filterY, 26, 16)) {
             playClick();
             state.toggleFilter(bookType);
@@ -480,7 +455,6 @@ public class RecipeBookWidget extends Gui {
             return true;
         }
 
-        // Pagination buttons
         if (mouseButton == 0 && totalPages > 1) {
             if (currentPage > 0 && isMouseInRect(mouseX, mouseY, prevX, prevY, 12, 17)) {
                 playClick();
@@ -496,7 +470,6 @@ public class RecipeBookWidget extends Gui {
             }
         }
 
-        // Category tabs
         if (mouseButton == 0) {
             for (RecipeTabWidget tab : tabs) {
                 if (tab.isMouseOver(mouseX, mouseY)) {
@@ -512,7 +485,6 @@ public class RecipeBookWidget extends Gui {
             }
         }
 
-        // Recipe buttons
         for (RecipeButtonWidget btn : recipeButtons) {
             if (!btn.isMouseOver(mouseX, mouseY)) {
                 continue;
@@ -544,7 +516,6 @@ public class RecipeBookWidget extends Gui {
             SlotPlacer189.placeRecipe(mc, container, bookType, recipe, shiftDown);
             refreshIfNeeded(true);
         } else {
-            // Show ghost recipe preview for non-craftable (partial) recipes!
             ghostRecipe.setRecipe(recipe, container, bookType);
         }
     }
@@ -563,7 +534,6 @@ public class RecipeBookWidget extends Gui {
                 refreshIfNeeded(true);
                 return true;
             }
-            // Swallow inventory key while typing inside search bar!
             if (keyCode == mc.gameSettings.keyBindInventory.getKeyCode()) {
                 return true;
             }

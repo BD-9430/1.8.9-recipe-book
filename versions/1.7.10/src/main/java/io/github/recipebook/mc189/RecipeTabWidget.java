@@ -8,9 +8,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
-/**
- * 1:1 reproduction of vanilla 1.13's GuiButtonRecipeTab on the left edge of the Recipe Book.
- */
 public class RecipeTabWidget extends Gui {
     public final RecipeBookTab tab;
     public int x;
@@ -18,7 +15,6 @@ public class RecipeTabWidget extends Gui {
     public final int width = 35;
     public final int height = 27;
     public boolean active;
-    public boolean visible = true;
 
     private final ItemStack iconPrimary;
     private final ItemStack iconSecondary;
@@ -31,13 +27,10 @@ public class RecipeTabWidget extends Gui {
     }
 
     public boolean isMouseOver(int mouseX, int mouseY) {
-        return visible && mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height;
+        return mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height;
     }
 
     public void draw(Minecraft mc, int mouseX, int mouseY) {
-        if (!visible) {
-            return;
-        }
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.disableLighting();
         mc.getTextureManager().bindTexture(RecipeBookTextures.RECIPE_BOOK);

@@ -5,9 +5,6 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.item.ItemStack;
 
-/**
- * Item rendering helper wrapping Minecraft 1.7.10's RenderItem API.
- */
 public final class RenderItemCompat1710 {
     private static final RenderItem RENDER_ITEM = new RenderItem();
 
