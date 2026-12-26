@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="logo.png" alt="Recipe Book 1.8.9 Logo" width="128" />
+<img src="logo.png" alt="Backported Recipe Book Logo" width="128" />
 
-# Recipe Book 1.8.9
+# Backported Recipe Book
 
-**The green Recipe Book from Minecraft 1.12+, recreated 1:1 for Minecraft Forge 1.8.9**
+**The green Recipe Book from Minecraft 1.12+, recreated 1:1 for Minecraft Forge 1.7.10 – 1.11.2**
 
-![Minecraft 1.8.9](https://img.shields.io/badge/Minecraft-1.8.9-62B47A?style=flat-square&logo=minecraft&logoColor=white)
-![Forge](https://img.shields.io/badge/Forge-11.15.1.2318-E07A38?style=flat-square)
-![Side](https://img.shields.io/badge/Side-Client%20Only-3B82F6?style=flat-square)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.7.10--1.11.2-62B47A?style=flat-square&logo=minecraft&logoColor=white)
+![Forge](https://img.shields.io/badge/Forge-Client%20Only-E07A38?style=flat-square)
+![Modrinth](https://img.shields.io/badge/Modrinth-Backported%20Recipe%20Book-1BD96A?style=flat-square&logo=modrinth&logoColor=white)
 
 </div>
 
@@ -28,6 +28,7 @@ Works in **singleplayer and on vanilla multiplayer servers**: nothing to install
 - One-click ingredient placement
 - Ghost preview for incomplete recipes
 - Available in English and French
+- Optional async Modrinth update checker (notifies in chat if a newer version is published)
 
 ## Which recipes are shown?
 
@@ -51,7 +52,7 @@ Works in **singleplayer and on vanilla multiplayer servers**: nothing to install
 
 ## Supported versions
 
-Supported: `1.7.10`, `1.8 – 1.8.9`, `1.9 – 1.9.4`, `1.10 – 1.10.2`, `1.11 – 1.11.2` — Tested in-game: none yet.
+Supported: `1.7.10`, `1.8 – 1.8.9`, `1.9 – 1.9.4`, `1.10 – 1.10.2`, `1.11 – 1.11.2` — Tested in-game: all major branches (`1.7.10`, `1.8.9`, `1.9.4`, `1.10.2`, `1.11.2`).
 
 ## Installation
 

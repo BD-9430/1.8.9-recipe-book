@@ -4,3 +4,4 @@ gui.recipebook.toggleRecipes.all=Tout afficher
 gui.recipebook.toggleRecipes.craftable=Recettes fabricables
 gui.recipebook.toggleRecipes.smeltable=Recettes à cuire
 gui.recipebook.toggleRecipes.brewable=Potions préparables
+recipebook.update.available=[Backported Recipe Book] Mise à jour disponible : %s (actuelle : %s) - Cliquer pour ouvrir Modrinth

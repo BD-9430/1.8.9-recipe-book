@@ -1,19 +1,27 @@
 package io.github.recipebook.mc189;
 
+import io.github.recipebook.core.ModrinthUpdateChecker;
 import io.github.recipebook.core.RecipeBookState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.inventory.GuiBrewingStand;
 import net.minecraft.client.gui.inventory.GuiCrafting;
 import net.minecraft.client.gui.inventory.GuiFurnace;
 import net.minecraft.client.gui.inventory.GuiInventory;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.event.ClickEvent;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.util.BlockPos;
+import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatStyle;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 @Mod(
@@ -26,7 +34,7 @@ import net.minecraftforge.fml.relauncher.ReflectionHelper;
 )
 public class RecipeBookMod {
     public static final String MODID = "recipebook";
-    public static final String NAME = "Recipe Book 1.8.9";
+    public static final String NAME = "Backported Recipe Book";
     public static final String VERSION = "1.0.0";
 
     public static final RecipeBookState STATE = new RecipeBookState();
@@ -34,6 +42,28 @@ public class RecipeBookMod {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         MinecraftForge.EVENT_BUS.register(this);
+        FMLCommonHandler.instance().bus().register(this);
+        ModrinthUpdateChecker.startCheck(MinecraftForge.MC_VERSION, VERSION);
+    }
+
+    @SubscribeEvent
+    public void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc == null || mc.thePlayer == null) {
+            return;
+        }
+        String latest = ModrinthUpdateChecker.pollUpdateVersion();
+        if (latest != null) {
+            ChatComponentText msg = new ChatComponentText(I18n.format("recipebook.update.available", latest, VERSION));
+            ChatStyle style = new ChatStyle()
+                    .setColor(EnumChatFormatting.GREEN)
+                    .setChatClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, ModrinthUpdateChecker.MODRINTH_URL));
+            msg.setChatStyle(style);
+            mc.thePlayer.addChatMessage(msg);
+        }
     }
 
     @SubscribeEvent

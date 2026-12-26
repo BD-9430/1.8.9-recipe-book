@@ -1,13 +1,13 @@
 [
   {
     "modid": "recipebook",
-    "name": "Recipe Book",
+    "name": "Backported Recipe Book",
     "description": "1:1 backport of the green Recipe Book from Minecraft 1.12+ (without recipe unlocking). Supports Crafting Table, Inventory, Furnace, and Brewing Stand.",
     "version": "${version}",
     "mcversion": "${mcversion}",
-    "url": "https://github.com/BD-9430/1.8.9-recipe-book",
+    "url": "https://modrinth.com/mod/backported-recipe-book",
     "updateUrl": "",
-    "authorList": ["RecipeBook189"],
+    "authorList": ["BD-9430"],
     "credits": "Inspired by vanilla Minecraft 1.12+ Recipe Book.",
     "logoFile": "assets/recipebook/logo.png",
     "screenshots": [],
